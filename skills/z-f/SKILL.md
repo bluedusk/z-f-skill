@@ -1,10 +1,10 @@
 ---
 name: z-f
 description: >-
-  Feature workflow tracker for a Jira card — plan, decisions, links, status. Use when the user
-  invokes /z-f; when a conversation starts on a branch named after a ticket (e.g. ABC-123); or,
+  Feature workflow tracker for a Jira card — worktree, plan, decisions, links, status. Use when the
+  user invokes /z-f or asks to start or resume a Jira card; when a conversation starts on a branch named after a ticket (e.g. ABC-123); or,
   with a card in place, the moment any of these happen: a plan is approved or revised, a design
-  decision is made, a file or another repo is named as important, a Jira/PR link appears or a PR
+  or implementation decision is made, a file or another repo is named as important, a Jira/PR link appears or a PR
   changes state, work completes or blocks.
 ---
 
@@ -48,17 +48,20 @@ Reading all five at the start is the main continuity mechanism. Do it before ans
 Writing needs a resolved card folder holding `memory.md`. Without one, this skill is
 dormant — on a ticket branch, mention `/z-f init` once and carry on with the work.
 
-With a card in place, ask: **did something just happen that a cold session needs?** If no,
-write nothing.
+With a card in place, writing is automatic: write in the same turn the thing happens, without
+asking permission, and mention it in one line ("Logged to context.md: …"). Before ending every
+turn, ask: **did something just happen that a cold session needs?** If no, write nothing.
 
 | What happened | Write to |
 |---|---|
 | Plan approved, or iterated into existence | `plan.md` + `memory.md` status — see [Plans](#plans) |
 | Plan revised mid-feature | `memory.md` (why), then overwrite `plan.md` |
-| Meaningful work done, decision reached, blocker hit | `memory.md` |
+| Meaningful work done, blocker hit or cleared | `memory.md` |
 | A file or function named as important | `context.md` → Code References |
 | Another repo's logic named as reference | `context.md` → Cross-Repo References |
-| Team design decision | `context.md` → Design Decisions |
+| Design or implementation decision, by the user, the team, or you with the user's agreement | `context.md` → Decisions |
+| Decision reversed | `context.md` → replace it, keeping what it replaced and why |
+| Ticket scope or acceptance criteria change | `context.md` → Jira Card + `memory.md` |
 | Confluence / Slack / spec link | `context.md` → External Docs |
 | Jira or PR link appears | `info.md` |
 | PR created, approved, merged | `memory.md` frontmatter — see [Status](#status) |
@@ -67,7 +70,8 @@ write nothing.
 Routine work — formatting, lint, test fixes to match implementation, renames, import order —
 leaves no trace. The diff already says it.
 
-**Decision rule.** *When* it happened → `memory.md`. *Where* to find it → `context.md`.
+**Decision rule.** *When* it happened → `memory.md`. *Where* to find it, or *why* it is built
+this way → `context.md`.
 The link itself → `info.md`. The plan of record → `plan.md`. How to test → `test.md`.
 Each fact has exactly one home.
 
@@ -82,7 +86,7 @@ passes. Do not wait to be asked whether it is ready.
 In Progress` and `current_work` = the first pending step.
 
 When a plan is revised, log `- Plan revised: <what changed and why>` to `memory.md` first,
-then overwrite `plan.md`. The log keeps the decision trail the overwrite destroys.
+then overwrite `plan.md`. The log keeps the trail the overwrite destroys.
 
 ### Cold-read gate
 
@@ -135,10 +139,10 @@ in the same turn — this is not a job for `/z-f sync`.
 
 ## Memory logging
 
-`memory.md` is a decision log. An entry earns its place by telling a cold session something
+`memory.md` is a progress log. An entry earns its place by telling a cold session something
 it needs to continue:
 
-- "Switched to server-side validation — client-side had a race condition"
+- "Validation endpoint done and tested — form wiring is next"
 - "Blocked on the search API — waiting on team X to expose the endpoint"
 - "Split into two PRs — one API, one UI"
 
@@ -161,7 +165,7 @@ enough detail that a cold session can find the thing without this conversation:
 
 - **Code References** — `src/lib/validation.ts:parseInput()` — form validation
 - **Cross-Repo References** — design-system `src/components/ErrorPage.tsx` — error page behaviour to match
-- **Design Decisions** — blocking is client-side, no server redirects — team decision
+- **Decisions** — 2026-01-15: validate on the server — client-side had a race condition
 - **External Docs** — Confluence pages, Slack threads, API specs
 
 Jira and PR URLs go straight into `info.md` as they appear. Add them without asking.

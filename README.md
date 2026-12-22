@@ -9,9 +9,9 @@ markdown files, so a new session with no chat history can read the card and cont
 |---|---|
 | `index.md` | Card home page and notes |
 | `plan.md` | The plan of record, written for an agent with no context |
-| `memory.md` | Status and decision log |
-| `context.md` | Code references, design decisions, docs |
-| `info.md` | Jira and PR links |
+| `memory.md` | Status and progress log |
+| `context.md` | What the Jira card asks for, decisions and why, code references, docs |
+| `info.md` | Jira and PR links, branch, worktree |
 | `test.md` | How to test |
 
 ## Install
@@ -34,16 +34,17 @@ PR checks use the [GitHub CLI](https://cli.github.com).
 
 ## Use
 
-On a branch named after a ticket, such as `ABC-123-error-page`, run `/z-f init`. Any Jira
-project key works.
+In the repo the card changes, run `/z-f init ABC-123` or pass the Jira URL. Any Jira project key
+works. It creates a git worktree and branch, creates the card folder, and fills it from the Jira
+card. Reading Jira needs a Jira MCP server or CLI; without one, it asks you to paste the card.
 
 | Command | Does |
 |---|---|
-| `/z-f init` | Create the card folder and catch up on state |
+| `/z-f init <ticket>` | Create the worktree and card, fill it from Jira, catch up on state |
 | `/z-f status` | Show status and latest activity |
 | `/z-f info` | Show links |
 | `/z-f list` | List active cards |
-| `/z-f sync` | Check the card against the PR, plan and code |
+| `/z-f sync` | Check the card against Jira, the PR, plan and code |
 | `/z-f summarize` | Write a summary and mark the card done |
 | `/z-f archive` | Tag the card as done |
 | `/z-f close` | Run sync, summarize and archive |

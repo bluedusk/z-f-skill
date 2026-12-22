@@ -22,7 +22,8 @@ mkdir -p ~/.claude/skills
 cp -r z-f-skill/skills/z-f ~/.claude/skills/
 ```
 
-Then set where cards live (an Obsidian vault or any folder):
+The first `/z-f` command on each machine asks where cards should live (an Obsidian vault or any
+folder) and saves the answer to `~/.config/z-f.conf`. To set or change it yourself:
 
 ```bash
 mkdir -p ~/.config

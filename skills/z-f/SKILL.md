@@ -21,9 +21,11 @@ Each card has a folder, `$CARDS_DIR/{ID}-{desc}/`, holding the card's `index.md`
 - `{ID}` is the full ticket ID, project key included: `ABC-123`. Any Jira key works. In a branch
   name, match `[A-Za-z][A-Za-z0-9]+-[0-9]+` and uppercase it.
 - `$CARDS_DIR` is set per machine in `~/.config/z-f.conf`, as one line:
-  `CARDS_DIR="/absolute/path/to/vault/Cards"`. If the file is missing, ask the user for the path
-  on the first `/z-f` command and write it. Outside a `/z-f` command, a missing file means this
-  skill is dormant.
+  `CARDS_DIR="/absolute/path/to/vault/Cards"`. If the file is missing on a `/z-f` command, ask the
+  user where cards should live on this machine before doing anything else. Never guess or reuse a
+  path from another machine. Write the answer as an absolute path (on Windows, in Git Bash form:
+  `/c/Users/...`), create the folder if it doesn't exist, then continue with the command. Outside
+  a `/z-f` command, a missing file means this skill is dormant.
 
 To resolve a card: take the ticket ID from the branch name or the user, then
 `. ~/.config/z-f.conf && ls -d "$CARDS_DIR"/{ID}-*`. Always use the absolute path, because the
